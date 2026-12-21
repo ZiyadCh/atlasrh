@@ -2,9 +2,9 @@ services:
   postgres:
     image: "postgres:latest"
     environment:
-      - "POSTGRES_DB=atlasrh"
+      - "POSTGRES_DB=atlasrh${DB_NAME}"
       - "POSTGRES_PASSWORD=${DB_PASSWORD}"
-      - "POSTGRES_USER=kaiser"
+      - "POSTGRES_USER=${DB_USER}"
     ports:
       - "5433:5432"
     volumes:
