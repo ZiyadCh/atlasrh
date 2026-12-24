@@ -1,6 +1,7 @@
 package ma.atlasrh.atlasrh.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -92,6 +93,7 @@ class AtlasRhIntegrationTest {
         """.formatted(startDate, endDate, leaveType.getId());
 
     mockMvc.perform(post("/api/leave")
+        .with(user("employee").roles("EMPLOYE"))
         .header("user-id", employee.getId())
         .contentType(MediaType.APPLICATION_JSON)
         .content(leaveBody))
@@ -112,12 +114,14 @@ class AtlasRhIntegrationTest {
         """.formatted(created.getId());
 
     mockMvc.perform(patch("/api/leave")
+        .with(user("manager").roles("MANAGER"))
         .header("user-id", manager.getId())
         .contentType(MediaType.APPLICATION_JSON)
         .content(decisionBody))
         .andExpect(status().isOk());
 
     mockMvc.perform(get("/api/leave/{id}", created.getId())
+        .with(user("manager").roles("MANAGER"))
         .header("user-id", manager.getId()))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(created.getId()))
@@ -138,6 +142,7 @@ class AtlasRhIntegrationTest {
         """;
 
     mockMvc.perform(post("/api/departement")
+        .with(user("rh").roles("RH"))
         .header("user-id", rh.getId())
         .contentType(MediaType.APPLICATION_JSON)
         .content(departmentBody))
@@ -152,6 +157,7 @@ class AtlasRhIntegrationTest {
         Role.EMPLOYE, null, department.getId());
 
     mockMvc.perform(delete("/api/departement/{id}", department.getId())
+        .with(user("rh").roles("RH"))
         .header("user-id", rh.getId()))
         .andExpect(status().isConflict())
         .andExpect(content().string(org.hamcrest.Matchers.containsString("has employees")));
@@ -183,6 +189,7 @@ class AtlasRhIntegrationTest {
         managerId == null ? "null" : managerId);
 
     mockMvc.perform(post("/api/employee")
+        .with(user("rh").roles("RH"))
         .header("user-id", rh.getId())
         .contentType(MediaType.APPLICATION_JSON)
         .content(body))
