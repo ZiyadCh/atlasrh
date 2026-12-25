@@ -6,22 +6,49 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import jakarta.servlet.http.HttpServletResponse;
+import ma.atlasrh.atlasrh.employee.repository.EmployeeRepository;
 
 @Configuration
 public class SecurityConfig {
 
   @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+  public UserDetailsService userDetailsService() {
+    return username -> {
+      throw new UsernameNotFoundException("Use /api/auth/login with a JWT");
+    };
+  }
+
+  @Bean
+  public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+  }
+
+  @Bean
+  public JwtAuthenticationFilter jwtAuthenticationFilter(JwtService jwtService,
+      EmployeeRepository employeeRepository) {
+    return new JwtAuthenticationFilter(jwtService, employeeRepository);
+  }
+
+  @Bean
+  public SecurityFilterChain securityFilterChain(HttpSecurity http,
+      JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
     return http
         .csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .formLogin(AbstractHttpConfigurer::disable)
         .httpBasic(AbstractHttpConfigurer::disable)
+        .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
         .authorizeHttpRequests(auth -> auth
             .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+            .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 
             .requestMatchers("/api/departement/**", "/api/contract/**", "/api/employee/**")
             .hasRole("RH")

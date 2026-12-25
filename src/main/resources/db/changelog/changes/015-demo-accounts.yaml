@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: demo-accounts-1
+      author: atlasrh
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO employees (matricule, first_name, last_name, email, password, poste, hire_date, role)
+              VALUES ('DEMO-RH-001', 'Rachid', 'Rh', 'rh.demo@atlasrh.ma', '$2a$10$L1LXaoDmDkXFxZoIXjfPC.q3f73fKw0WfV.k8mT.APi8UlkrfLTVG', 'Responsable RH', '2026-01-01', 'RH');
+              INSERT INTO employees (matricule, first_name, last_name, email, password, poste, hire_date, role)
+              VALUES ('DEMO-MGR-001', 'Mina', 'Manager', 'manager.demo@atlasrh.ma', '$2a$10$0gGVA4raPaPNRzqZDmZx5ec3N1CwP0WH8xSO5mrNaaH1BkPUSXNqO', 'Responsable equipe', '2026-01-01', 'MANAGER');
+              INSERT INTO employees (matricule, first_name, last_name, email, password, poste, hire_date, role)
+              VALUES ('DEMO-EMP-001', 'Elias', 'Employe', 'employe.demo@atlasrh.ma', '$2a$10$JBVrL4l2qNzJ8RN22t2xgeYJUKGKu452cKdkgrLJPUL59NDvhDW2W', 'Developpeur', '2026-01-01', 'EMPLOYE');

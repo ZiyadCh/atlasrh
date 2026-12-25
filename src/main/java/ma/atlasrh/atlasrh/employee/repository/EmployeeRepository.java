@@ -1,6 +1,7 @@
 package ma.atlasrh.atlasrh.employee.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,6 +14,8 @@ import ma.atlasrh.atlasrh.employee.entity.Employee;
  * EmployeeRepository
  */
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+  Optional<Employee> findByEmail(String email);
+
   boolean existsByDepartement_Id(Long departementId);
 
   List<Employee> findByDepartement_Id(Long departementId, Sort sort);

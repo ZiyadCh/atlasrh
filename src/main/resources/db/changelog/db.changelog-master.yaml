@@ -25,3 +25,5 @@ databaseChangeLog:
       file: classpath:db/changelog/changes/013-update-leave-types.yaml
   - include:
       file: classpath:db/changelog/changes/014-add-employee-password.yaml
+  - include:
+      file: classpath:db/changelog/changes/015-demo-accounts.yaml
