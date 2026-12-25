@@ -17,6 +17,7 @@ public interface EmployeeMapper {
   @Mapping(target = "manager", ignore = true)
   @Mapping(target = "contracts", ignore = true)
   @Mapping(target = "leaveRequests", ignore = true)
+  @Mapping(target = "password", ignore = true)
   Employee toEntity(CreateEmployeeDTO dto);
 
   @Mapping(target = "departementId", source = "departement.id")

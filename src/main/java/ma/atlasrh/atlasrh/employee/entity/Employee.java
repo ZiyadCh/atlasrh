@@ -40,6 +40,7 @@ public class Employee {
   private String lastName;
   @Column(unique = true)
   private String email;
+  private String password;
   private String poste;
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
