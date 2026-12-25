@@ -1,6 +1,7 @@
 package ma.atlasrh.atlasrh.employee.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,4 +23,6 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
   Page<Employee> findByFirstNameContainingIgnoreCase(String firstName, Pageable pageable);
 
   List<Employee> findByManager_Id(Long managerId, Sort sort);
+
+  Optional<Employee> findByEmailIgnoreCase(String email);
 }

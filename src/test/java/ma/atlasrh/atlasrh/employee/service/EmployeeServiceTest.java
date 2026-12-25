@@ -230,8 +230,13 @@ public class EmployeeServiceTest {
     Long id = 2L;
     Long departementId = 3L;
     Long managerId = 4L;
+
     CreateEmployeeDTO dto = new CreateEmployeeDTO("MAT001", "Ahmed", "Alami", "ahmed@atlas.ma",
         "Manager", Role.MANAGER, LocalDate.of(2025, 1, 1), departementId, managerId);
+
+    Employee existing = new Employee();
+    existing.setId(id);
+    existing.setPassword("$2a$10$existingHashedPassword");
 
     Employee employee = new Employee();
     employee.setMatricule("MAT001");
@@ -251,6 +256,7 @@ public class EmployeeServiceTest {
         managerId, "Ahmed Alami", "1 an");
 
     when(employeeMapper.toEntity(dto)).thenReturn(employee);
+    when(employeeRepository.findById(id)).thenReturn(Optional.of(existing));
     when(departementRepository.findById(departementId)).thenReturn(Optional.of(departement));
     when(employeeRepository.findById(managerId)).thenReturn(Optional.of(manager));
     when(employeeRepository.save(employee)).thenReturn(saved);

@@ -17,5 +17,11 @@ public record CreateEmployeeDTO(
     @NotNull(message = "Le rôle est obligatoire") Role role,
     LocalDate hireDate,
     Long departementId,
-    Long managerId) {
+    Long managerId,
+    @Size(min = 8, max = 72, message = "Le mot de passe doit contenir entre 8 et 72 caractères") String password) {
+
+  public CreateEmployeeDTO(String matricule, String firstName, String lastName, String email, String poste,
+      Role role, LocalDate hireDate, Long departementId, Long managerId) {
+    this(matricule, firstName, lastName, email, poste, role, hireDate, departementId, managerId, null);
+  }
 }

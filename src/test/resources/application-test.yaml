@@ -17,3 +17,6 @@ spring:
   mail:
     host: localhost
     port: 3025
+jwt:
+  secret: ${JWT_SECRET:test-only-jwt-secret-key-at-least-32-chars}
+  expiration: 3600000

@@ -31,6 +31,7 @@ import ma.atlasrh.atlasrh.leave.entity.LeaveRequestStatus;
 import ma.atlasrh.atlasrh.leave.entity.LeaveType;
 import ma.atlasrh.atlasrh.leave.repository.LeaveRequestRepository;
 import ma.atlasrh.atlasrh.leave.repository.LeaveTypeRepository;
+import ma.atlasrh.atlasrh.security.JwtService;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -52,6 +53,9 @@ class AtlasRhIntegrationTest {
 
   @Autowired
   private LeaveRequestRepository leaveRequestRepository;
+
+  @Autowired
+  private JwtService jwtService;
 
   private Employee rh;
 
@@ -93,6 +97,7 @@ class AtlasRhIntegrationTest {
 
     mockMvc.perform(post("/api/leave")
         .header("user-id", employee.getId())
+        .header("Authorization", bearer(employee))
         .contentType(MediaType.APPLICATION_JSON)
         .content(leaveBody))
         .andExpect(status().isCreated());
@@ -113,12 +118,14 @@ class AtlasRhIntegrationTest {
 
     mockMvc.perform(patch("/api/leave")
         .header("user-id", manager.getId())
+        .header("Authorization", bearer(manager))
         .contentType(MediaType.APPLICATION_JSON)
         .content(decisionBody))
         .andExpect(status().isOk());
 
     mockMvc.perform(get("/api/leave/{id}", created.getId())
-        .header("user-id", manager.getId()))
+        .header("user-id", manager.getId())
+        .header("Authorization", bearer(manager)))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(created.getId()))
         .andExpect(jsonPath("$.status").value("APPROUVEE"));
@@ -139,6 +146,7 @@ class AtlasRhIntegrationTest {
 
     mockMvc.perform(post("/api/departement")
         .header("user-id", rh.getId())
+        .header("Authorization", bearer(rh))
         .contentType(MediaType.APPLICATION_JSON)
         .content(departmentBody))
         .andExpect(status().isCreated());
@@ -152,7 +160,8 @@ class AtlasRhIntegrationTest {
         Role.EMPLOYE, null, department.getId());
 
     mockMvc.perform(delete("/api/departement/{id}", department.getId())
-        .header("user-id", rh.getId()))
+        .header("user-id", rh.getId())
+        .header("Authorization", bearer(rh)))
         .andExpect(status().isConflict())
         .andExpect(content().string(org.hamcrest.Matchers.containsString("has employees")));
 
@@ -184,6 +193,7 @@ class AtlasRhIntegrationTest {
 
     mockMvc.perform(post("/api/employee")
         .header("user-id", rh.getId())
+        .header("Authorization", bearer(rh))
         .contentType(MediaType.APPLICATION_JSON)
         .content(body))
         .andExpect(status().isCreated());
@@ -192,5 +202,9 @@ class AtlasRhIntegrationTest {
         .filter(employee -> matricule.equals(employee.getMatricule()))
         .findFirst()
         .orElseThrow();
+  }
+
+  private String bearer(Employee employee) {
+    return "Bearer " + jwtService.generateToken(employee);
   }
 }
