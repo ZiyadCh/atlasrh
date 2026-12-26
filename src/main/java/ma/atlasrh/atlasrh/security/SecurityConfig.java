@@ -1,5 +1,6 @@
 package ma.atlasrh.atlasrh.security;
 
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -35,6 +36,15 @@ public class SecurityConfig {
   public JwtAuthenticationFilter jwtAuthenticationFilter(JwtService jwtService,
       EmployeeRepository employeeRepository) {
     return new JwtAuthenticationFilter(jwtService, employeeRepository);
+  }
+
+  @Bean
+  public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(
+      JwtAuthenticationFilter jwtAuthenticationFilter) {
+    FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(
+        jwtAuthenticationFilter);
+    registration.setEnabled(false);
+    return registration;
   }
 
   @Bean

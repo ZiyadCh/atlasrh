@@ -3,6 +3,9 @@ spring:
     import: optional:file:.env[.properties]
   application:
     name: atlasrh
+  docker:
+    compose:
+      enabled: false
   datasource:
     driver-class-name: org.postgresql.Driver
     url: ${DB_URL:jdbc:postgresql://localhost:5433/atlasrh}
@@ -15,7 +18,7 @@ app:
     secret: ${JWT_SECRET:}
     expiration-ms: ${JWT_EXPIRATION_MS:3600000}
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${SERVER_PORT:8081}
 springdoc:
   api-docs:
     path: /v3/api-docs
